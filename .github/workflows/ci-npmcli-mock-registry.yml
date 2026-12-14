@@ -7,12 +7,38 @@ on:
   pull_request:
     paths:
       - mock-registry/**
+      - .github/workflows/ci-npmcli-mock-registry.yml
+      - .gitattributes
+      - .npmrc
+      - package.json
+      - package-lock.json
+      - node_modules/**
+      - scripts/bundle-and-gitignore-deps.js
+      - scripts/dependency-graph.js
+      - scripts/git-dirty.js
+      - scripts/npm-cli-repos.txt
+      - scripts/resetdeps.js
+      - scripts/template-oss/**
+      - scripts/util.js
   push:
     branches:
       - latest
       - release/v*
     paths:
       - mock-registry/**
+      - .github/workflows/ci-npmcli-mock-registry.yml
+      - .gitattributes
+      - .npmrc
+      - package.json
+      - package-lock.json
+      - node_modules/**
+      - scripts/bundle-and-gitignore-deps.js
+      - scripts/dependency-graph.js
+      - scripts/git-dirty.js
+      - scripts/npm-cli-repos.txt
+      - scripts/resetdeps.js
+      - scripts/template-oss/**
+      - scripts/util.js
   schedule:
     # "At 09:00 UTC (02:00 PT) on Monday" https://crontab.guru/#0_9_*_*_1
     - cron: "0 9 * * 1"

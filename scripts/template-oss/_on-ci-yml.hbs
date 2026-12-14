@@ -1,0 +1,45 @@
+{{#*inline "workspaceCiPaths"}}
+paths:
+  - {{ pkgGlob }}
+  - .github/workflows/ci-{{ pkgNameFs }}.yml
+  {{!-- Every workspace job uses the root checkout and dependency setup. --}}
+  - .gitattributes
+  - .npmrc
+  - package.json
+  - package-lock.json
+  - node_modules/**
+  - scripts/bundle-and-gitignore-deps.js
+  - scripts/dependency-graph.js
+  - scripts/git-dirty.js
+  - scripts/npm-cli-repos.txt
+  - scripts/resetdeps.js
+  - scripts/template-oss/**
+  - scripts/util.js
+  {{#if (eq pkgName "@npmcli/docs")}}
+  - lib/**
+  - workspaces/config/**
+  {{/if}}
+  {{#if (eq pkgName "@npmcli/smoke-tests")}}
+  - bin/**
+  - index.js
+  - lib/**
+  - mock-registry/**
+  {{/if}}
+{{/inline}}
+workflow_dispatch:
+{{!-- Root CI must also run for workspace-only changes. --}}
+pull_request:
+  {{#if isWorkspace}}
+  {{> workspaceCiPaths }}
+  {{/if}}
+push:
+  branches:
+    {{#each branchPatterns}}
+    - {{ . }}
+    {{/each}}
+  {{#if isWorkspace}}
+  {{> workspaceCiPaths }}
+  {{/if}}
+schedule:
+  # "At 09:00 UTC (02:00 PT) on Monday" https://crontab.guru/#0_9_*_*_1
+  - cron: "0 9 * * 1"
